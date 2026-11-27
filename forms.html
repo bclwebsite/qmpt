@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<!-- Built from pt-soap-notes/intake-script/form.html by build-website-form.ps1. Edit that file, not this one. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>QMPT Wellness - New Patient Forms</title>
+<style>
+:root{
+  --bg:#fff;--bg2:#f5f5f7;--bg3:#eef0ef;--br:#e2e2e5;--br2:#c8c8cc;
+  --tx:#1a1a1a;--tx2:#4f4f5c;--tx3:#7c7c8a;
+  --gr:#1D9E75;--grd:#0F6E56;--grlt:#E1F5EE;
+  --amber:#854F0B;--amberlt:#FAEEDA;--red:#A33A1A;--redlt:#FAECE7;
+  --sh:0 1px 3px rgba(0,0,0,.07),0 4px 12px rgba(0,0,0,.04);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;background:var(--bg3);color:var(--tx);font-size:16px;line-height:1.5;-webkit-font-smoothing:antialiased;}
+button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit;}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 120px;}
+
+.top{background:var(--bg);border-bottom:1px solid var(--br);}
+.top-in{max-width:760px;margin:0 auto;padding:16px 14px;display:flex;gap:12px;align-items:center;}
+.logo{width:42px;height:42px;border-radius:10px;background:var(--grd);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:18px;}
+.cname{font-weight:700;font-size:16px;letter-spacing:-.2px;}
+.caddr{font-size:12.5px;color:var(--tx3);}
+
+.prog{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--br);}
+.prog-in{max-width:760px;margin:0 auto;padding:8px 14px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--tx2);}
+.bar{flex:1;height:7px;border-radius:4px;background:var(--bg3);overflow:hidden;}
+.bar>div{height:100%;background:var(--gr);width:0;transition:width .25s;}
+
+.hero{padding:22px 2px 8px;}
+.hero h1{font-size:23px;letter-spacing:-.3px;line-height:1.25;}
+.hero p{color:var(--tx2);margin-top:6px;font-size:15px;}
+.note{font-size:13.5px;color:var(--tx2);background:var(--grlt);border-radius:10px;padding:10px 13px;margin-top:12px;}
+
+.sec{background:var(--bg);border:1px solid var(--br);border-radius:14px;margin-top:16px;box-shadow:var(--sh);overflow:hidden;}
+.sec-h{padding:13px 16px;border-bottom:1px solid var(--br);display:flex;gap:10px;align-items:center;}
+.num{width:26px;height:26px;border-radius:50%;background:var(--bg3);color:var(--tx2);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.sec.done .num{background:var(--gr);color:#fff;}
+.sec-t{font-weight:650;font-size:16.5px;letter-spacing:-.15px;}
+.sec-b{padding:14px 16px 16px;}
+.intro{color:var(--tx2);font-size:14.5px;margin-bottom:12px;}
+.para{font-size:14px;color:var(--tx);margin-bottom:10px;}
+.sub{font-weight:650;font-size:14px;color:var(--grd);margin:6px 0 8px;width:100%;}
+
+.grid{display:flex;flex-wrap:wrap;gap:12px;}
+.fg{display:flex;flex-direction:column;gap:5px;min-width:0;}
+.w-f{flex:1 1 100%;} .w-h{flex:1 1 calc(50% - 6px);} .w-q{flex:0 1 calc(25% - 9px);min-width:90px;}
+.fl{font-size:13.5px;font-weight:550;color:var(--tx2);}
+.req{color:var(--red);}
+.fi{width:100%;padding:11px 12px;border:1px solid var(--br2);border-radius:9px;background:#fff;outline:none;}
+.fi:focus{border-color:var(--gr);box-shadow:0 0 0 3px rgba(29,158,117,.15);}
+textarea.fi{min-height:84px;resize:vertical;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{padding:9px 15px;border:1px solid var(--br2);border-radius:999px;background:#fff;cursor:pointer;font-size:15px;}
+.pill.on{background:var(--grd);border-color:var(--grd);color:#fff;}
+.bad .fi,.bad .pills .pill{border-color:var(--red);}
+.bad .fl{color:var(--red);}
+.hide{display:none!important;}
+
+.meds{width:100%;border-collapse:collapse;}
+.meds th{font-size:12.5px;color:var(--tx3);text-align:left;font-weight:600;padding:0 6px 6px 0;}
+.meds td{padding:0 6px 8px 0;vertical-align:top;}
+.meds .fi{padding:9px 10px;}
+.linkbtn{background:none;border:none;color:var(--grd);font-weight:600;cursor:pointer;padding:4px 0;font-size:15px;}
+
+.item{border:1px solid var(--br);border-radius:11px;padding:12px 13px;margin-bottom:10px;background:var(--bg2);}
+.item p{font-size:14px;}
+.item-act{margin-top:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+.inibtn,.signbtn{padding:9px 16px;border-radius:9px;border:1.5px dashed var(--amber);background:var(--amberlt);color:var(--amber);font-weight:650;cursor:pointer;font-size:15px;}
+.ini{font-family:'Segoe Script','Brush Script MT',cursive;font-size:21px;color:#1b3f8f;padding:0 10px;border-bottom:1.5px solid var(--tx3);}
+.stamp{font-size:12px;color:var(--tx3);}
+.undo{background:none;border:none;color:var(--tx3);text-decoration:underline;cursor:pointer;font-size:13px;}
+.bad.item,.bad .signbox{border-color:var(--red);}
+
+.signbox{border:1px solid var(--br);border-radius:11px;padding:12px 13px;background:var(--bg2);margin-top:6px;}
+.signbox .stmt{font-size:14px;margin-bottom:10px;}
+.signbox ol{margin:0 0 10px 20px;font-size:14px;}
+.signbox ol li{margin-bottom:5px;}
+.signed img{height:56px;display:block;border-bottom:1.5px solid var(--tx3);margin-bottom:4px;}
+
+.submit{margin-top:22px;background:var(--bg);border:1px solid var(--br);border-radius:14px;padding:16px;box-shadow:var(--sh);}
+.bigbtn{width:100%;padding:15px;border:none;border-radius:11px;background:var(--gr);color:#fff;font-size:17px;font-weight:650;cursor:pointer;}
+.bigbtn:disabled{opacity:.6;cursor:default;}
+.err{background:var(--redlt);color:var(--red);border-radius:10px;padding:10px 13px;font-size:14px;margin-bottom:12px;}
+.small{font-size:12.5px;color:var(--tx3);margin-top:10px;text-align:center;}
+
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:flex-end;justify-content:center;z-index:20;}
+.md{background:#fff;width:100%;max-width:560px;border-radius:16px 16px 0 0;padding:18px 16px 20px;}
+@media(min-width:620px){.mo{align-items:center;}.md{border-radius:16px;}}
+.md h2{font-size:18px;margin-bottom:4px;}
+.pad{width:100%;height:170px;border:1.5px solid var(--br2);border-radius:10px;background:#fff;touch-action:none;display:block;margin:10px 0 6px;}
+.row{display:flex;gap:10px;margin-top:12px;}
+.btn2{flex:1;padding:12px;border-radius:10px;border:1px solid var(--br2);background:var(--bg2);font-weight:600;cursor:pointer;}
+.btnp{flex:1;padding:12px;border-radius:10px;border:none;background:var(--gr);color:#fff;font-weight:650;cursor:pointer;}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--tx2);margin-top:8px;}
+.chk input{width:20px;height:20px;margin-top:1px;flex-shrink:0;accent-color:var(--grd);}
+
+.msg{background:var(--bg);border:1px solid var(--br);border-radius:14px;padding:28px 20px;margin-top:28px;text-align:center;box-shadow:var(--sh);}
+.msg h1{font-size:22px;margin-bottom:8px;}
+.msg p{color:var(--tx2);}
+.check{width:56px;height:56px;border-radius:50%;background:var(--grlt);color:var(--grd);font-size:30px;display:flex;align-items:center;justify-content:center;margin:0 auto 12px;}
+
+@media(max-width:560px){
+  .w-h{flex:1 1 100%;}
+  .w-q{flex:1 1 calc(50% - 6px);}
+  .meds thead{display:none;}
+  .meds tr{display:block;border-bottom:1px solid var(--br);margin-bottom:10px;padding-bottom:4px;}
+  .meds td{display:block;padding-right:0;}
+  .meds td::before{content:attr(data-l);font-size:12px;color:var(--tx3);display:block;margin-bottom:2px;}
+}
+</style>
+</head>
+<body>
+<div class="top"><div class="top-in">
+  <div class="logo">Q</div>
+  <div><div class="cname">Quality Movement Physical Therapy &amp; Wellness</div>
+  <div class="caddr" id="caddr"></div></div>
+</div></div>
+<div id="root"></div>
+
+<script>window.API_URL = 'https://script.google.com/macros/s/AKfycbxMXqeaK_hTiBNNSRMZHT55EV5D75q3oHVBZItFoCb55FHjfbYL2byx0EX8U-foMoL0/exec';</script>
+<script>
+/* This page runs in two places:
+   - On the website (www.qmptwellness.com/forms.html): API_URL is set, and the form is
+     loaded and submitted with fetch() without Google cookies.
+   - Served by Apps Script: the form arrives in the #boot element and is submitted
+     with google.script.run. */
+var API_URL = window.API_URL || '';
+var CLINIC_PHONE = '(732) 595-2322';
+var BOOT = null, KEY = '';
+var S = {fields: {}, meds: [{}, {}, {}], initials: {}, signs: {}, signature: '', esign: false};
+var SHOW_ERRORS = false;
+
+function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function $(id) { return document.getElementById(id); }
+
+function start(boot) {
+  BOOT = boot;
+  KEY = 'qmpt_intake_' + (BOOT.token || '');
+  $('caddr').textContent = BOOT.clinic.addr + ' · ' + BOOT.clinic.phone;
+  if (BOOT.ok) render(); else message(BOOT.reason);
+}
+
+function sendSubmit(token, payloadJson, onOk, onFail) {
+  if (API_URL) {
+    fetch(API_URL, {method: 'POST', credentials: 'omit', redirect: 'follow',
+                    headers: {'Content-Type': 'text/plain;charset=utf-8'},
+                    body: JSON.stringify({token: token, payload: payloadJson})})
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then(onOk, onFail);
+  } else {
+    google.script.run.withSuccessHandler(onOk).withFailureHandler(onFail).submitIntake(token, payloadJson);
+  }
+}
+
+/* ---------- Saved progress (this device only) ---------- */
+function saveLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function loadLocal() {
+  try {
+    var d = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (d && d.fields) { S = d; if (!S.meds || !S.meds.length) S.meds = [{}, {}, {}]; return true; }
+  } catch (e) {}
+  return false;
+}
+
+/* ---------- Helpers ---------- */
+function shown(f) {
+  if (!f.showIf) return true;
+  for (var i = 0; i < f.showIf.length; i++) if (S.fields[f.showIf[i].f] === f.showIf[i].v) return true;
+  return false;
+}
+function fullName() {
+  var f = S.fields;
+  return [f.firstName, f.middleInitial, f.lastName].filter(function(x) { return x && String(x).trim(); }).join(' ').trim();
+}
+function initialsOf() {
+  var f = S.fields;
+  var a = (f.firstName || '').trim().charAt(0), b = (f.middleInitial || '').trim().charAt(0), c = (f.lastName || '').trim().charAt(0);
+  return (a + b + c).toUpperCase();
+}
+function nowIso() { return new Date().toISOString(); }
+function fmtStamp(iso) {
+  var d = new Date(iso);
+  return isNaN(d) ? '' : d.toLocaleString([], {month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit'});
+}
+function fillName(t) { return esc(t).replace(/\{name\}/g, '<strong>' + (esc(fullName()) || '<span style="color:var(--red)">[your name]</span>') + '</strong>'); }
+
+/* ---------- Status screens ---------- */
+function message(kind) {
+  var c = BOOT.clinic, h, p, icon = '';
+  if (kind === 'done') { icon = '<div class="check">&#10003;</div>'; h = 'Thank you!'; p = 'Your forms were sent to ' + esc(c.short) + '. You can close this page. We look forward to seeing you.'; }
+  else if (kind === 'expired') { h = 'This link has expired'; p = 'Please call us at ' + esc(c.phone) + ' and we will send you a new link.'; }
+  else if (kind === 'cancelled') { h = 'This link is no longer active'; p = 'Please call us at ' + esc(c.phone) + ' if you still need to fill out forms.'; }
+  else { h = 'This link is not valid'; p = 'Please check that you opened the whole link from your text or email, or call us at ' + esc(c.phone) + '.'; }
+  $('root').innerHTML = '<div class="wrap"><div class="msg">' + icon + '<h1>' + h + '</h1><p>' + p + '</p></div></div>';
+}
+
+/* ---------- Render ---------- */
+function fieldHtml(f) {
+  if (f.sub) return '<div class="sub">' + esc(f.sub) + '</div>';
+  var v = S.fields[f.id] || '';
+  var lab = '<label class="fl" for="f_' + f.id + '">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</label>';
+  var inner;
+  if (f.type === 'radio') {
+    inner = '<div class="pills" role="radiogroup" aria-label="' + esc(f.label) + '">' + f.opts.map(function(o) {
+      return '<button type="button" class="pill' + (v === o ? ' on' : '') + '" role="radio" aria-checked="' + (v === o) + '" data-f="' + f.id + '" data-v="' + esc(o) + '">' + esc(o) + '</button>';
+    }).join('') + '</div>';
+    lab = '<span class="fl">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</span>';
+  } else if (f.type === 'textarea') {
+    inner = '<textarea class="fi" id="f_' + f.id + '" data-f="' + f.id + '" placeholder="' + esc(f.ph || '') + '">' + esc(v) + '</textarea>';
+  } else {
+    var type = f.type || 'text';
+    inner = '<input class="fi" id="f_' + f.id + '" data-f="' + f.id + '" type="' + type + '" value="' + esc(v) + '"'
+      + (f.max ? ' maxlength="' + f.max + '"' : '') + (f.ac ? ' autocomplete="' + f.ac + '"' : '')
+      + (f.mode ? ' inputmode="' + f.mode + '"' : '') + (type === 'tel' ? ' inputmode="tel"' : '') + '>';
+  }
+  return '<div class="fg w-' + (f.w || 'f') + (shown(f) ? '' : ' hide') + '" id="g_' + f.id + '">' + lab + inner + '</div>';
+}
+
+function medsHtml() {
+  var h = '<table class="meds"><thead><tr><th>Name</th><th>Dosage / frequency</th><th>Reason for taking</th><th></th></tr></thead><tbody>';
+  S.meds.forEach(function(m, i) {
+    h += '<tr>';
+    [['name', 'Name'], ['dose', 'Dosage / frequency'], ['reason', 'Reason for taking']].forEach(function(c) {
+      h += '<td data-l="' + c[1] + '"><input class="fi" data-med="' + i + '" data-k="' + c[0] + '" value="' + esc(m[c[0]] || '') + '" aria-label="Medication ' + (i + 1) + ' ' + c[1] + '"></td>';
+    });
+    h += '</tr>';
+  });
+  h += '</tbody></table><button type="button" class="linkbtn" id="addmed">+ Add another medication</button>';
+  h += '<div class="stamp" style="margin-top:4px">Leave blank if you take no medications.</div>';
+  return h;
+}
+
+function itemHtml(it) {
+  var ini = S.initials[it.id];
+  var act = ini
+    ? '<span class="ini">' + esc(ini.v) + '</span><span class="stamp">Initialed ' + esc(fmtStamp(ini.at)) + '</span> <button type="button" class="undo" data-unini="' + it.id + '">Undo</button>'
+    : '<button type="button" class="inibtn" data-ini="' + it.id + '">Tap to initial</button>';
+  return '<div class="item" id="i_' + it.id + '"><p>' + esc(it.text) + '</p><div class="item-act">' + act + '</div></div>';
+}
+
+function signHtml(s) {
+  var sg = s.sign, at = S.signs[s.id];
+  var h = '<div class="signbox" id="s_' + s.id + '">';
+  if (sg.lead) h += '<div class="stmt">' + esc(sg.lead) + '</div>';
+  if (sg.list) h += '<ol>' + sg.list.map(function(li) { return '<li>' + esc(li) + '</li>'; }).join('') + '</ol>';
+  if (sg.statement) h += '<div class="stmt">' + fillName(sg.statement) + '</div>';
+  if (at && S.signature) {
+    h += '<div class="signed"><img src="' + S.signature + '" alt="Your signature"><span class="stamp">Signed by ' + esc(fullName()) + ' · ' + esc(fmtStamp(at)) + '</span> <button type="button" class="undo" data-unsign="' + s.id + '">Undo</button></div>';
+  } else {
+    h += '<button type="button" class="signbtn" data-sign="' + s.id + '">Tap to sign</button>';
+  }
+  return h + '</div>';
+}
+
+function sectionHtml(s, n) {
+  var h = '<section class="sec" id="sec_' + s.id + '"><div class="sec-h"><div class="num">' + n + '</div><div class="sec-t">' + esc(s.title) + '</div></div><div class="sec-b">';
+  if (s.intro) h += '<div class="intro">' + esc(s.intro) + '</div>';
+  if (s.paras && !s.parasAfter) h += s.paras.map(function(p) { return '<p class="para">' + esc(p) + '</p>'; }).join('');
+  if (s.fields) h += '<div class="grid">' + s.fields.map(fieldHtml).join('') + '</div>';
+  if (s.meds) h += medsHtml();
+  if (s.items) h += s.items.map(itemHtml).join('');
+  if (s.paras && s.parasAfter) h += '<div style="margin-top:10px">' + s.paras.map(function(p) { return '<p class="para">' + esc(p) + '</p>'; }).join('') + '</div>';
+  if (s.sign) h += signHtml(s);
+  return h + '</div></section>';
+}
+
+function render() {
+  var restored = loadLocal();
+  var h = '<div class="prog"><div class="prog-in"><span id="progtxt">0% complete</span><div class="bar"><div id="progbar"></div></div></div></div>';
+  h += '<div class="wrap"><div class="hero"><h1>' + esc(BOOT.packet.title) + '</h1>';
+  h += '<p>Welcome to Quality Movement Physical Therapy &amp; Wellness. Thank you for trusting us in your care and “Working Together to Achieve YOUR Best”.</p>';
+  h += '<div class="note">Fields marked <span class="req">*</span> are required. Your answers are saved on this device as you type, so you can come back to this link later. '
+    + 'This link expires on ' + esc(new Date(BOOT.expiresAt).toLocaleDateString([], {month: 'long', day: 'numeric', year: 'numeric'})) + '.'
+    + (restored ? ' <strong>We restored the answers you started earlier.</strong>' : '') + '</div></div>';
+  h += BOOT.sections.map(function(s, i) { return sectionHtml(s, i + 1); }).join('');
+  h += '<div class="submit"><div id="errbox"></div><button class="bigbtn" id="submitbtn" type="button">Submit my forms</button>'
+    + '<div class="small">Questions? Call ' + esc(BOOT.clinic.phone) + '.</div></div></div>';
+  $('root').innerHTML = h;
+  bind();
+  refresh();
+}
+
+function rerenderSection(id) {
+  var idx = -1;
+  for (var i = 0; i < BOOT.sections.length; i++) if (BOOT.sections[i].id === id) idx = i;
+  if (idx < 0) return;
+  var el = $('sec_' + id);
+  var tmp = document.createElement('div');
+  tmp.innerHTML = sectionHtml(BOOT.sections[idx], idx + 1);
+  el.parentNode.replaceChild(tmp.firstChild, el);
+  refresh();
+}
+function sectionOfItem(itemId) {
+  for (var i = 0; i < BOOT.sections.length; i++) {
+    var its = BOOT.sections[i].items || [];
+    for (var j = 0; j < its.length; j++) if (its[j].id === itemId) return BOOT.sections[i].id;
+  }
+}
+function signSections() { return BOOT.sections.filter(function(s) { return s.sign; }); }
+
+/* ---------- Events (delegated, so re-rendered parts keep working) ---------- */
+function bind() {
+  var root = $('root');
+  root.addEventListener('input', function(e) {
+    var t = e.target;
+    if (t.dataset.f) {
+      S.fields[t.dataset.f] = t.value;
+      if (['firstName', 'middleInitial', 'lastName'].indexOf(t.dataset.f) > -1) nameChanged();
+    } else if (t.dataset.med !== undefined) {
+      S.meds[+t.dataset.med][t.dataset.k] = t.value;
+    }
+    saveLocal(); refresh();
+  });
+  root.addEventListener('click', function(e) {
+    var t = e.target.closest('button');
+    if (!t) return;
+    if (t.classList.contains('pill')) {
+      var f = t.dataset.f, v = t.dataset.v;
+      S.fields[f] = S.fields[f] === v ? '' : v;
+      var grp = t.parentNode.querySelectorAll('.pill');
+      for (var i = 0; i < grp.length; i++) { var on = grp[i].dataset.v === S.fields[f]; grp[i].classList.toggle('on', on); grp[i].setAttribute('aria-checked', on); }
+      copyDefaults();
+      saveLocal(); refresh();
+    } else if (t.id === 'addmed') {
+      S.meds.push({}); saveLocal(); rerenderSection('meds');
+    } else if (t.dataset.ini) {
+      var ini = initialsOf();
+      if (!S.fields.firstName || !S.fields.lastName) { alert('Please enter your first and last name in Personal Information first.'); $('f_firstName').focus(); return; }
+      S.initials[t.dataset.ini] = {v: ini, at: nowIso()};
+      saveLocal(); rerenderSection(sectionOfItem(t.dataset.ini));
+    } else if (t.dataset.unini) {
+      delete S.initials[t.dataset.unini]; saveLocal(); rerenderSection(sectionOfItem(t.dataset.unini));
+    } else if (t.dataset.sign) {
+      if (!S.fields.firstName || !S.fields.lastName) { alert('Please enter your first and last name in Personal Information first.'); $('f_firstName').focus(); return; }
+      if (!S.signature || !S.esign) openPad(t.dataset.sign);
+      else { S.signs[t.dataset.sign] = nowIso(); saveLocal(); rerenderSection(t.dataset.sign); }
+    } else if (t.dataset.unsign) {
+      delete S.signs[t.dataset.unsign]; saveLocal(); rerenderSection(t.dataset.unsign);
+    } else if (t.id === 'submitbtn') {
+      submit();
+    }
+  });
+}
+
+// Fill reminder email/phone from the contact details the first time the choice is made.
+function copyDefaults() {
+  BOOT.sections.forEach(function(s) {
+    (s.fields || []).forEach(function(f) {
+      if (f.copyFrom && shown(f) && !S.fields[f.id] && S.fields[f.copyFrom]) {
+        S.fields[f.id] = S.fields[f.copyFrom];
+        var el = $('f_' + f.id); if (el) el.value = S.fields[f.id];
+      }
+    });
+  });
+}
+
+// Initials and names in signed statements follow the name fields.
+var nameTimer = null;
+function nameChanged() {
+  var ini = initialsOf();
+  for (var k in S.initials) S.initials[k].v = ini;
+  clearTimeout(nameTimer);
+  nameTimer = setTimeout(function() {
+    BOOT.sections.forEach(function(s) { if (s.items || s.sign) rerenderSection(s.id); });
+  }, 600);
+}
+
+/* ---------- Completeness ---------- */
+function missing() {
+  var out = [];
+  BOOT.sections.forEach(function(s) {
+    (s.fields || []).forEach(function(f) {
+      if (!f.id) return;
+      if (f.req && shown(f) && !String(S.fields[f.id] || '').trim()) out.push({sec: s.id, el: 'g_' + f.id, label: f.label});
+    });
+    (s.items || []).forEach(function(it) { if (!S.initials[it.id]) out.push({sec: s.id, el: 'i_' + it.id, label: 'Initials'}); });
+    if (s.sign && !S.signs[s.id]) out.push({sec: s.id, el: 's_' + s.id, label: 'Signature'});
+  });
+  return out;
+}
+function total() {
+  var n = 0;
+  BOOT.sections.forEach(function(s) {
+    (s.fields || []).forEach(function(f) { if (f.id && f.req && shown(f)) n++; });
+    n += (s.items || []).length + (s.sign ? 1 : 0);
+  });
+  return n;
+}
+
+function refresh() {
+  // show/hide conditional fields
+  BOOT.sections.forEach(function(s) {
+    (s.fields || []).forEach(function(f) { if (f.id && f.showIf) { var g = $('g_' + f.id); if (g) g.classList.toggle('hide', !shown(f)); } });
+  });
+  var miss = missing(), tot = total();
+  var pct = tot ? Math.round((tot - miss.length) / tot * 100) : 100;
+  $('progtxt').textContent = pct + '% complete';
+  $('progbar').style.width = pct + '%';
+  var bySec = {};
+  miss.forEach(function(m) { bySec[m.sec] = true; });
+  BOOT.sections.forEach(function(s) { var el = $('sec_' + s.id); if (el) el.classList.toggle('done', !bySec[s.id]); });
+  var bad = document.querySelectorAll('.bad');
+  for (var i = 0; i < bad.length; i++) bad[i].classList.remove('bad');
+  if (SHOW_ERRORS) miss.forEach(function(m) { var el = $(m.el); if (el) el.classList.add('bad'); });
+  return miss;
+}
+
+/* ---------- Signature pad ---------- */
+var pad = null;
+function openPad(secId) {
+  var m = document.createElement('div');
+  m.className = 'mo'; m.id = 'mo';
+  m.innerHTML = '<div class="md" role="dialog" aria-modal="true" aria-labelledby="padh"><h2 id="padh">Your signature</h2>'
+    + '<div class="stamp">Signing as <strong>' + esc(fullName()) + '</strong>. Draw your signature with your finger or mouse. It will be used for each place you tap "Tap to sign".</div>'
+    + '<canvas class="pad" id="pad"></canvas>'
+    + '<button type="button" class="undo" id="padclear">Clear</button>'
+    + '<label class="chk"><input type="checkbox" id="esign"' + (S.esign ? ' checked' : '') + '> I agree to sign these forms electronically. My electronic signature and initials have the same legal effect as signing on paper.</label>'
+    + '<div class="row"><button type="button" class="btn2" id="padcancel">Cancel</button><button type="button" class="btnp" id="padok">Sign</button></div></div>';
+  document.body.appendChild(m);
+  var cv = $('pad'), ctx = cv.getContext('2d');
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  cv.width = cv.clientWidth * dpr; cv.height = cv.clientHeight * dpr;
+  ctx.scale(dpr, dpr);
+  ctx.lineWidth = 2.4; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#1b3f8f';
+  pad = {cv: cv, ctx: ctx, drawing: false, inked: false, last: null};
+  function pos(e) { var r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; }
+  cv.addEventListener('pointerdown', function(e) { pad.drawing = true; pad.last = pos(e); cv.setPointerCapture(e.pointerId); ctx.beginPath(); ctx.arc(pad.last.x, pad.last.y, 1.1, 0, 7); ctx.fill(); pad.inked = true; });
+  cv.addEventListener('pointermove', function(e) {
+    if (!pad.drawing) return;
+    var p = pos(e);
+    ctx.beginPath(); ctx.moveTo(pad.last.x, pad.last.y); ctx.lineTo(p.x, p.y); ctx.stroke();
+    pad.last = p; pad.inked = true;
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(ev) { cv.addEventListener(ev, function() { pad.drawing = false; }); });
+  ctx.fillStyle = '#1b3f8f';
+  $('padclear').onclick = function() { ctx.clearRect(0, 0, cv.width, cv.height); pad.inked = false; };
+  $('padcancel').onclick = closePad;
+  $('padok').onclick = function() {
+    if (!pad.inked) { alert('Please draw your signature in the box.'); return; }
+    if (!$('esign').checked) { alert('Please check the box to agree to sign electronically.'); return; }
+    S.signature = trimmed(cv);
+    S.esign = true;
+    S.signs[secId] = nowIso();
+    saveLocal(); closePad();
+    // the new signature image shows in every section already signed
+    signSections().forEach(function(s) { rerenderSection(s.id); });
+  };
+}
+function closePad() { var m = $('mo'); if (m) m.remove(); pad = null; }
+
+// Crop the drawing to its ink so the stored image is small.
+function trimmed(cv) {
+  var ctx = cv.getContext('2d'), w = cv.width, h = cv.height;
+  var data = ctx.getImageData(0, 0, w, h).data, x0 = w, y0 = h, x1 = 0, y1 = 0;
+  for (var y = 0; y < h; y++) for (var x = 0; x < w; x++) {
+    if (data[(y * w + x) * 4 + 3] > 0) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  if (x1 <= x0 || y1 <= y0) return cv.toDataURL('image/png');
+  var pad2 = 6; x0 = Math.max(0, x0 - pad2); y0 = Math.max(0, y0 - pad2); x1 = Math.min(w - 1, x1 + pad2); y1 = Math.min(h - 1, y1 + pad2);
+  var scale = Math.min(1, 500 / (x1 - x0 + 1));
+  var out = document.createElement('canvas');
+  out.width = Math.round((x1 - x0 + 1) * scale); out.height = Math.round((y1 - y0 + 1) * scale);
+  out.getContext('2d').drawImage(cv, x0, y0, x1 - x0 + 1, y1 - y0 + 1, 0, 0, out.width, out.height);
+  return out.toDataURL('image/png');
+}
+
+/* ---------- Submit ---------- */
+function submit() {
+  SHOW_ERRORS = true;
+  var miss = refresh();
+  var box = $('errbox');
+  if (miss.length) {
+    box.innerHTML = '<div class="err">Please complete ' + miss.length + ' more item' + (miss.length > 1 ? 's' : '') + ' (marked in red).</div>';
+    var el = $(miss[0].el);
+    if (el) { el.scrollIntoView({behavior: 'smooth', block: 'center'}); var inp = el.querySelector('input,textarea,button'); if (inp) setTimeout(function() { inp.focus({preventScroll: true}); }, 400); }
+    return;
+  }
+  box.innerHTML = '';
+  var btn = $('submitbtn');
+  btn.disabled = true; btn.textContent = 'Sending...';
+  var payload = {fields: S.fields, meds: S.meds, initials: S.initials, signs: S.signs, signature: S.signature, esign: S.esign, ua: navigator.userAgent};
+  sendSubmit(BOOT.token, JSON.stringify(payload),
+    function(res) {
+      if (res && res.ok) { try { localStorage.removeItem(KEY); } catch (e) {} window.scrollTo(0, 0); message('done'); return; }
+      if (res && res.reason) { message(res.reason); return; }
+      btn.disabled = false; btn.textContent = 'Submit my forms';
+      box.innerHTML = '<div class="err">' + esc((res && res.message) || 'Something went wrong. Please try again.') + '</div>';
+    },
+    function() {
+      btn.disabled = false; btn.textContent = 'Submit my forms';
+      box.innerHTML = '<div class="err">We could not send your forms. Please check your internet connection and try again. Your answers are still saved on this device.</div>';
+    });
+}
+
+(function init() {
+  var bootEl = $('boot');
+  if (bootEl) { start(JSON.parse(bootEl.textContent)); return; }
+  // Website: load this patient's form from the intake script.
+  var token = new URLSearchParams(location.search).get('t') || '';
+  $('caddr').textContent = '1001 Lincoln Blvd, Suite D, Middlesex NJ 08846 · ' + CLINIC_PHONE;
+  $('root').innerHTML = '<div class="wrap"><div class="msg"><p>Loading your forms...</p></div></div>';
+  if (!/^[a-f0-9]{48}$/.test(token)) { start({ok: false, reason: 'invalid', clinic: {phone: CLINIC_PHONE, addr: '1001 Lincoln Blvd, Suite D, Middlesex NJ 08846'}}); return; }
+  fetch(API_URL + '?api=load&t=' + encodeURIComponent(token), {credentials: 'omit', redirect: 'follow'})
+    .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+    .then(start, function() {
+      $('root').innerHTML = '<div class="wrap"><div class="msg"><h1>We could not load your forms</h1>'
+        + '<p>Please check your internet connection and reload this page. If it still does not open, call us at ' + esc(CLINIC_PHONE) + '.</p>'
+        + '<p style="margin-top:14px"><button class="bigbtn" style="max-width:240px" onclick="location.reload()">Try again</button></p></div></div>';
+    });
+})();
+</script>
+</body>
+</html>
