@@ -56,6 +56,9 @@ button,input,select,textarea{font-family:inherit;font-size:16px;color:inherit;}
 textarea.fi{min-height:84px;resize:vertical;}
 .pills{display:flex;flex-wrap:wrap;gap:8px;}
 .pill{padding:9px 15px;border:1px solid var(--br2);border-radius:999px;background:#fff;cursor:pointer;font-size:15px;}
+.pills.list{flex-direction:column;gap:6px;}
+.pills.list .pill{text-align:left;border-radius:10px;width:100%;}
+.credit{font-size:12px;color:var(--tx3);margin-top:10px;}
 .pill.on{background:var(--grd);border-color:var(--grd);color:#fff;}
 .bad .fi,.bad .pills .pill{border-color:var(--red);}
 .bad .fl{color:var(--red);}
@@ -170,7 +173,10 @@ function loadLocal() {
 /* ---------- Helpers ---------- */
 function shown(f) {
   if (!f.showIf) return true;
-  for (var i = 0; i < f.showIf.length; i++) if (S.fields[f.showIf[i].f] === f.showIf[i].v) return true;
+  for (var i = 0; i < f.showIf.length; i++) {
+    var c = f.showIf[i], v = S.fields[c.f];
+    if (c.any ? String(v || '').trim() : v === c.v) return true;
+  }
   return false;
 }
 function fullName() {
@@ -189,10 +195,13 @@ function fmtStamp(iso) {
 }
 function fillName(t) { return esc(t).replace(/\{name\}/g, '<strong>' + (esc(fullName()) || '<span style="color:var(--red)">[your name]</span>') + '</strong>'); }
 
+// Questionnaires sent alone for a progress or discharge visit, not new patient forms.
+function isOm() { return BOOT && BOOT.form === 'om'; }
+
 /* ---------- Status screens ---------- */
 function message(kind) {
   var c = BOOT.clinic, h, p, icon = '';
-  if (kind === 'done') { icon = '<div class="check">&#10003;</div>'; h = 'Thank you!'; p = 'Your forms were sent to ' + esc(c.short) + '. You can close this page. We look forward to seeing you.'; }
+  if (kind === 'done') { icon = '<div class="check">&#10003;</div>'; h = 'Thank you!'; p = 'Your ' + (isOm() ? 'answers' : 'forms') + ' were sent to ' + esc(c.short) + '. You can close this page. We look forward to seeing you.'; }
   else if (kind === 'expired') { h = 'This link has expired'; p = 'Please call us at ' + esc(c.phone) + ' and we will send you a new link.'; }
   else if (kind === 'cancelled') { h = 'This link is no longer active'; p = 'Please call us at ' + esc(c.phone) + ' if you still need to fill out forms.'; }
   else { h = 'This link is not valid'; p = 'Please check that you opened the whole link from your text or email, or call us at ' + esc(c.phone) + '.'; }
@@ -206,7 +215,7 @@ function fieldHtml(f) {
   var lab = '<label class="fl" for="f_' + f.id + '">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</label>';
   var inner;
   if (f.type === 'radio') {
-    inner = '<div class="pills" role="radiogroup" aria-label="' + esc(f.label) + '">' + f.opts.map(function(o) {
+    inner = '<div class="pills' + (f.list ? ' list' : '') + '" role="radiogroup" aria-label="' + esc(f.label) + '">' + f.opts.map(function(o) {
       return '<button type="button" class="pill' + (v === o ? ' on' : '') + '" role="radio" aria-checked="' + (v === o) + '" data-f="' + f.id + '" data-v="' + esc(o) + '">' + esc(o) + '</button>';
     }).join('') + '</div>';
     lab = '<span class="fl">' + esc(f.label) + (f.req ? ' <span class="req">*</span>' : '') + '</span>';
@@ -264,7 +273,8 @@ function sectionHtml(s, n) {
   if (s.fields) h += '<div class="grid">' + s.fields.map(fieldHtml).join('') + '</div>';
   if (s.meds) h += medsHtml();
   if (s.items) h += s.items.map(itemHtml).join('');
-  if (s.paras && s.parasAfter) h += '<div style="margin-top:10px">' + s.paras.map(function(p) { return '<p class="para">' + esc(p) + '</p>'; }).join('') + '</div>';
+  if (s.credit) h += '<div class="credit">' + s.paras.map(esc).join('<br>') + '</div>';
+  else if (s.paras && s.parasAfter) h += '<div style="margin-top:10px">' + s.paras.map(function(p) { return '<p class="para">' + esc(p) + '</p>'; }).join('') + '</div>';
   if (s.sign) h += signHtml(s);
   return h + '</div></section>';
 }
@@ -273,17 +283,20 @@ function render() {
   var restored = loadLocal();
   var h = '<div class="prog"><div class="prog-in"><span id="progtxt">0% complete</span><div class="bar"><div id="progbar"></div></div></div></div>';
   h += '<div class="wrap"><div class="hero"><h1>' + esc(BOOT.packet.title) + '</h1>';
-  h += '<p>Welcome to Quality Movement Physical Therapy &amp; Wellness. Thank you for trusting us in your care and “Working Together to Achieve YOUR Best”.</p>';
+  h += isOm() ? '<p>Please answer these questions about how you are doing now. Your therapist uses them to follow your progress. It takes about 5 minutes.</p>'
+    : '<p>Welcome to Quality Movement Physical Therapy &amp; Wellness. Thank you for trusting us in your care and “Working Together to Achieve YOUR Best”.</p>';
   h += '<div class="note">Fields marked <span class="req">*</span> are required. Your answers are saved on this device as you type, so you can come back to this link later. '
     + 'This link expires on ' + esc(new Date(BOOT.expiresAt).toLocaleDateString([], {month: 'long', day: 'numeric', year: 'numeric'})) + '.'
     + (restored ? ' <strong>We restored the answers you started earlier.</strong>' : '') + '</div></div>';
   h += BOOT.sections.map(function(s, i) { return sectionHtml(s, i + 1); }).join('');
-  h += '<div class="submit"><div id="errbox"></div><button class="bigbtn" id="submitbtn" type="button">Submit my forms</button>'
+  h += '<div class="submit"><div id="errbox"></div><button class="bigbtn" id="submitbtn" type="button">' + submitLabel() + '</button>'
     + '<div class="small">Questions? Call ' + esc(BOOT.clinic.phone) + '.</div></div></div>';
   $('root').innerHTML = h;
   bind();
   refresh();
 }
+
+function submitLabel() { return isOm() ? 'Submit my answers' : 'Submit my forms'; }
 
 function rerenderSection(id) {
   var idx = -1;
@@ -488,11 +501,11 @@ function submit() {
     function(res) {
       if (res && res.ok) { try { localStorage.removeItem(KEY); } catch (e) {} window.scrollTo(0, 0); message('done'); return; }
       if (res && res.reason) { message(res.reason); return; }
-      btn.disabled = false; btn.textContent = 'Submit my forms';
+      btn.disabled = false; btn.textContent = submitLabel();
       box.innerHTML = '<div class="err">' + esc((res && res.message) || 'Something went wrong. Please try again.') + '</div>';
     },
     function() {
-      btn.disabled = false; btn.textContent = 'Submit my forms';
+      btn.disabled = false; btn.textContent = submitLabel();
       box.innerHTML = '<div class="err">We could not send your forms. Please check your internet connection and try again. Your answers are still saved on this device.</div>';
     });
 }
